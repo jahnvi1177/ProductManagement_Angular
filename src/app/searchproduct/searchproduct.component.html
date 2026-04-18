@@ -1,0 +1,42 @@
+<h2 style="text-align:center;">Search Product</h2>
+
+<div style="text-align:center; margin-bottom:15px;">
+  
+  <input 
+    type="text" 
+    placeholder="Search by name"
+    [(ngModel)]="searchText"
+    style="padding:8px; margin-right:10px;"
+  >
+
+  <input 
+    type="text" 
+    placeholder="Search by category"
+    [(ngModel)]="category"
+    style="padding:8px;"
+  >
+
+  <button 
+    (click)="applyFilter()"
+    style="padding:8px 12px; margin-left:10px;"
+  >
+    Search
+  </button>
+
+</div>
+
+<table border="1" style="margin:auto; width:70%; text-align:center;">
+  <tr style="background-color:#103c59; color:white;">
+    <th>ID</th>
+    <th>Name</th>
+    <th>Price</th>
+    <th>Category</th>
+  </tr>
+
+  <tr *ngFor="let p of filteredProducts">
+    <td>{{p.pid}}</td>
+    <td>{{p.pname}}</td>
+    <td>{{p.price}}</td>
+    <td>{{p.category}}</td>
+  </tr>
+</table>

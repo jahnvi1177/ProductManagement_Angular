@@ -1,0 +1,21 @@
+<h2 style="text-align:center;">Product List</h2>
+
+<table border="1" style="margin:auto; width:70%; text-align:center;">
+  <tr style="background-color:#125274; color:white;">
+    <th>ID</th>
+    <th>Name</th>
+    <th>Price</th>
+    <th>Category</th>
+    <th>Action</th>
+  </tr>
+
+  <tr *ngFor="let p of products">
+    <td>{{p.pid}}</td>
+    <td>{{p.pname}}</td>
+    <td>{{p.price}}</td>
+    <td>{{p.category}}</td>
+    <td>
+      <button (click)="deleteProduct(p.pid)">Delete</button>
+    </td>
+  </tr>
+</table>

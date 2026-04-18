@@ -1,13 +1,16 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterOutlet, RouterLink } from '@angular/router';
+import { ProductService } from './product.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  imports: [RouterOutlet, RouterLink],
+  templateUrl: './app.component.html'
 })
 export class AppComponent {
-  title = 'ecommerce-app';
+
+  constructor(private service: ProductService) {
+    this.service.loadProducts(); // ✅ ONLY HERE
+  }
 }
